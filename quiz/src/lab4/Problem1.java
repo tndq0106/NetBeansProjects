@@ -1,0 +1,29 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package lab4;
+
+/**
+ *
+ * @author mac
+ */
+public class Problem1 {
+	private static CircularLinkedList<Integer> myList = new CircularLinkedList<>();
+	
+	public static void main(String[] args) {
+		myList.insert(0);
+		myList.insert(1);
+		myList.insert(2);
+		myList.display();
+		
+		if (myList.search(2) != null)
+			System.out.println("Found: " + myList.search(2));
+		else
+			System.out.println("Found null");
+		
+		myList.delete(2);
+		myList.display();
+	}
+}

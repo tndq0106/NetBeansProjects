@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>ex1</title>
+<meta charset="UTF-8">
+</head>
+<body onload="focusOnLoaded()">
+    <b>Register to become a member of the Website</b><br><br>
+    <form method="POST" onsubmit="onFormSubmit()">
+        <table>
+            <tr>
+                <td>Full name:</td>
+                <td><input type="text" name="name" id="name" onchange="checkName()"/></td>
+                <td id="nameCheck"></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="text" name="email" id="email" onchange="checkEmail()"/></td>
+                <td id="emailCheck"></td>
+            </tr>
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="username" id="username" onchange="checkUsername()"/></td>
+                <td id="usernameCheck"></td>
+            </tr>
+            <tr>
+                <td>Choose a password:</td>
+                <td><input type="password" name="psw" id="psw" onchange="checkPassword()"/></td>
+                <td id="passwordCheck"></td>
+            </tr>
+            <tr>
+                <td>Re-enter a password:</td>
+                <td><input type="password" name="repsw" id="repsw" onchange="checkRePassword()"/></td>
+                <td id="repasswordCheck"></td>
+            </tr>
+            <tr>
+                <td><input type="submit" name="submit" id="submit"/></td>
+            </tr>
+        </table>
+    </form>
+    <script type="text/javascript">
+    var submitButton = document.getElementById('submit')
+
+    var fullname = document.getElementById('name')
+    var email = document.getElementById('email')
+    var username = document.getElementById('username')
+    var password = document.getElementById('psw')
+    var repassword = document.getElementById('repsw')
+
+    var nameCheck = document.getElementById('nameCheck')
+    var emailCheck = document.getElementById('emailCheck')
+    var usernameCheck = document.getElementById('usernameCheck')
+    var passwordCheck = document.getElementById('passwordCheck')
+    var repasswordCheck = document.getElementById('repasswordCheck')
+
+    var nameCondition = false
+    var emailCondition = false
+    var usernameCondition = false 
+    var pswCondition = false
+    var repswCondition = false
+
+    const getCookie = (name) => {
+        var re = new RegExp(name + "=([^;]+)");
+        var value = re.exec(document.cookie);
+        return (value != null) ? unescape(value[1]) : null;
+    }
+
+    fullname.value = getCookie("name")
+    email.value = getCookie("email")
+    username.value = getCookie("username")
+    password.value = getCookie("password")
+    repassword.value = getCookie("password")
+
+    const focusOnLoaded = () => {
+        fullname.focus()
+    }
+
+    const validateEmail = (email) => {
+        var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+    }
+
+    const checkName = () => {
+        if (fullname.value.length === 0){
+            nameCondition = false
+            nameCheck.style.color = 'red'
+            nameCheck.innerHTML = 'Required'
+            
+        } else {
+            nameCondition = true
+            nameCheck.style.color = 'green'
+            nameCheck.innerHTML = 'OK!'
+        }
+        check()
+    }
+
+    const checkEmail = () => {
+        if (validateEmail(email.value)){
+            emailCondition = true
+            emailCheck.style.color = 'green'
+            emailCheck.innerHTML = 'OK!'
+        } else {
+            emailCondition = false
+            emailCheck.style.color = 'red'
+            emailCheck.innerHTML = 'ERROR!'
+        }
+        check()
+    }
+
+    const checkUsername = () => {
+        if (username.value.length === 0 ){
+            usernameCondition = false
+            usernameCheck.style.color = 'red'
+            usernameCheck.innerHTML = 'Required'
+            
+        } else {
+            usernameCondition = true
+            usernameCheck.style.color = 'green'
+            usernameCheck.innerHTML = 'OK!'
+        }
+        check()
+    }
+
+    const checkPassword = () => {
+        if (password.value.length === 0 ){
+            pswCondition = false
+            
+            passwordCheck.style.color = 'red'
+            passwordCheck.innerHTML = 'Required'
+        } else {
+            pswCondition = true
+            passwordCheck.style.color = 'green'
+            passwordCheck.innerHTML = 'OK!'
+        }
+        check()
+    }
+
+    const checkRePassword = () => {
+        if (repassword.value.length > 0 && password.value === repassword.value){
+            repswCondition = true
+            repasswordCheck.style.color = 'green'
+            repasswordCheck.innerHTML = 'OK!'
+        } else {
+            repswCondition = false
+            repasswordCheck.style.color = 'red'
+            repasswordCheck.innerHTML = 'ERROR!'
+        }
+        check()
+    }
+
+    const check = () => {
+        if (nameCondition  && emailCondition  && usernameCondition && pswCondition && repswCondition){
+            submitButton.disabled = false
+        } else {
+            submitButton.disabled = true
+        }
+    }
+
+    const onFormSubmit = () => {
+        document.cookie = "name="+ escape(fullname.value) + "; path=/;"
+        document.cookie = "email="+ escape(email.value) + "; path=/;"
+        document.cookie = "username="+ escape(username.value) + "; path=/;"
+        document.cookie = "password="+ escape(password.value) + "; path=/;"
+    }
+
+    </script>
+</body>
+</html>

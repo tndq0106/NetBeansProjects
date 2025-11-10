@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>ex2</title>
+</head>
+<body >
+    <div>
+        <button type="button" id="startbutton" onclick="startCountDown()">Start counting down 1:00 [mm:ss]</button>
+        <hr>
+    </div>
+
+    <div style=" display: none" id="content">
+        <form method="GET">
+            
+            <div id="question">
+                
+                <table>
+                	<tr>
+                		<td>
+                		<h3>These are test question</h3>
+                		</td>
+                	</tr>
+                    <tr>
+                        <td>Question 1: How many people are there in your class?</td>
+                        <td><input type="text" name="question1"/></td>
+                    </tr>
+                    <tr>
+                        <td>Question 2: How do you feel now?</td>
+                        <td><input type="radio" name="question2"/>Good</td>
+                        <td><input type="radio" name="question2"/>Bad</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div id="submit" style="display: none">
+                <h3>Time is up</h3>
+                <input type="submit" name="submit" value="Submit your answer"/>
+            </div>
+        </form>
+    </div>
+    
+    <script type="text/javascript" >
+    var startbutton = document.getElementById('startbutton')
+    var content = document.getElementById('content')
+    var question = document.getElementById('question')
+    var submit = document.getElementById('submit')
+
+    var timeRemain = 5
+
+    const startCountDown = () => {
+        content.style.display = 'block'
+        let refreshbutton = setInterval(() => {
+            let mmss = (new Date(timeRemain*1000)).toISOString().substr(14, 5)
+            startbutton.innerHTML = `The remaining time: ${mmss} [mm:ss]`
+            if (timeRemain === 0) {
+                clearInterval(refreshbutton)
+                question.style.display = 'none'
+                submit.style.display = 'block'
+                startbutton.style.display = 'none'
+            }
+
+            timeRemain -= 1    
+        }, 1000)
+    }
+
+    </script>
+</body>
+</html>

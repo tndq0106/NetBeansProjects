@@ -1,0 +1,21 @@
+SMAP
+parsingxml_jsp.java
+JSP
+*S JSP
+*F
++ 0 parsingxml.jsp
+ex2/parsingxml.jsp
+*L
+5,13:51
+17:64
+19,4:13
+22,13:65
+35,8:79
+42,3:87
+45,5:91
+49:96
+50,2:97,3
+52:103
+53:104,3
+54,6:107
+*E

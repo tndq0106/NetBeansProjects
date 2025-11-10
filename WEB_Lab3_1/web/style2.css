@@ -1,0 +1,45 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 04-Mar-2023, 15:36:43
+    Author     : mac
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #333;
+    padding: 3rem;
+    box-sizing: border-box; 
+    background-color:pink;
+}
+
+label {
+    width: 130px;
+    display: block;
+    float: left;
+}
+.gender-type{
+    display: flex;
+}
+.gender-type .male{
+    width: 40px;
+    
+}
+.gender-type .female{
+    width: 75px;
+    padding-left: 15px;
+    
+}
+
